@@ -52,6 +52,20 @@ node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
 
 Save both. **If you ever lose TOKEN_ENCRYPTION_KEY you'll need to re-run setup and reconnect Instagram** (nothing is lost permanently, it's just re-linking).
 
+## Local development with Docker (optional)
+
+For a containerised dev loop instead of a host Node install:
+
+```bash
+cp .env.example .env.local   # then fill in the Supabase keys from Part 1
+docker compose up            # dev server on http://localhost:3000
+```
+
+Prerequisites: Docker with Compose v2.24+ (`env_file` is optional, so a
+missing `.env.local` prints the copy instruction above instead of a raw
+Compose error). You still need a Supabase project (Part 1) — Docker only
+runs the app. For production use Vercel or Cloudflare (Part 3).
+
 ## Part 3 - Deploy (≈5 min)
 
 ### Option A - Vercel (easiest)

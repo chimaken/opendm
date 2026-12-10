@@ -6,11 +6,17 @@ services:
   app:
     image: node:22-alpine
     working_dir: /app
-    command: sh -c "npm install --ignore-scripts && npm run dev -- -H 0.0.0.0"
+    # scripts/docker-dev.sh checks for .env.local first and prints the
+    # copy instruction instead of a raw Compose error (#12).
+    command: sh scripts/docker-dev.sh
     ports:
       - "3000:3000"
     env_file:
-      - .env.local
+      # Optional at compose-parse time: the entrypoint script reports a
+      # missing file with instructions (needs Docker Compose v2.24+;
+      # on older versions compose requires the file to exist).
+      - path: .env.local
+        required: false
     environment:
       # Mock Meta sends by default in Docker dev; set MOCK_META=0 in
       # .env.local only if you really want live Graph API calls.
