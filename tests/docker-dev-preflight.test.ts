@@ -57,7 +57,13 @@ describe("docker dev preflight (#12)", () => {
           encoding: "utf8",
           env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
         });
-        expect(output).toContain("stub-npm");
+        // Both steps must run, install first: a leading `exec` on the install
+        // line would replace the shell and the dev server would never start
+        // (maintainer review on the PR).
+        const installAt = output.indexOf("stub-npm install");
+        const devAt = output.indexOf("stub-npm run dev");
+        expect(installAt).toBeGreaterThanOrEqual(0);
+        expect(devAt).toBeGreaterThan(installAt);
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

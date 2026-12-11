@@ -18,4 +18,6 @@ if [ ! -f .env.local ]; then
   exit 1
 fi
 
-exec npm install --ignore-scripts && exec npm run dev -- -H 0.0.0.0
+# Install first (no exec: it would replace the shell and the dev server
+# would never start), then exec so npm becomes PID 1 and receives signals.
+npm install --ignore-scripts && exec npm run dev -- -H 0.0.0.0
